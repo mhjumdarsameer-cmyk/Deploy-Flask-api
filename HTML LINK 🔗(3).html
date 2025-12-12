@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSE-X Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .glitch-container {
+            position: relative;
+        }
+        
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                         0.025em 0.04em 0 #fffc00;
+            animation: glitch 725ms infinite;
+            margin-bottom: 2rem;
+        }
+        
+        .glitch span {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .glitch span:first-child {
+            animation: glitch 500ms infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            transform: translate(-0.04em, -0.03em);
+            opacity: 0.75;
+        }
+        
+        .glitch span:last-child {
+            animation: glitch 375ms infinite;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            transform: translate(0.04em, 0.03em);
+            opacity: 0.75;
+        }
+        
+        @keyframes glitch {
+            0% {
+                text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                             0.025em 0.04em 0 #fffc00;
+            }
+            15% {
+                text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                             0.025em 0.04em 0 #fffc00;
+            }
+            16% {
+                text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff,
+                             -0.05em -0.05em 0 #fffc00;
+            }
+            49% {
+                text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff,
+                             -0.05em -0.05em 0 #fffc00;
+            }
+            50% {
+                text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff,
+                             0 -0.04em 0 #fffc00;
+            }
+            99% {
+                text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff,
+                             0 -0.04em 0 #fffc00;
+            }
+            100% {
+                text-shadow: -0.05em 0 0 #00fffc, -0.025em -0.04em 0 #fc00ff,
+                             -0.04em -0.025em 0 #fffc00;
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: #00ff9d;
+            text-shadow: 0 0 10px #00ff9d;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .countdown {
+            font-size: 1.2rem;
+            color: #ff0080;
+            text-shadow: 0 0 10px #ff0080;
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to bottom, transparent, #0f0, transparent);
+            animation: scan 2s linear infinite;
+            z-index: 2;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        .terminal {
+            background-color: rgba(0, 20, 0, 0.3);
+            border: 1px solid #0f0;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            max-width: 600px;
+            text-align: left;
+            box-shadow: 0 0 20px #0f0;
+        }
+        
+        .terminal-line {
+            margin-bottom: 0.5rem;
+        }
+        
+        .prompt {
+            color: #0f0;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .warning {
+            color: #ff0080;
+            text-shadow: 0 0 5px #ff0080;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+    <div class="scan-line"></div>
+    
+    <div class="container">
+        <div class="glitch-container">
+            <div class="glitch" data-text="WELCOME TO ROSE-X TOOLS">WELCOME TO ROSE-X TOOLS
+                <span aria-hidden="true">WELCOME TO ROSE-X TOOLS</span>
+                <span aria-hidden="true">WELCOME TO ROSE-X TOOLS</span>
+            </div>
+        </div>
+        
+        <div class="subtitle">INITIALIZING SYSTEM...</div>
+        
+        <div class="terminal">
+            <div class="terminal-line"><span class="prompt">root@rose-x:~$</span> system_check --start</div>
+            <div class="terminal-line"><span class="prompt">root@rose-x:~$</span> status: <span style="color:#0f0;">ALL SYSTEMS OPERATIONAL</span></div>
+            <div class="terminal-line"><span class="prompt">root@rose-x:~$</span> connection: <span style="color:#0f0;">SECURE</span></div>
+            <div class="terminal-line"><span class="prompt">root@rose-x:~$</span> redirect: <span class="warning">INITIATED</span></div>
+            <div class="terminal-line"><span class="prompt">root@rose-x:~$</span> <span class="blink">_</span></div>
+        </div>
+        
+        <div class="countdown" id="countdown">Redirecting in 2 seconds...</div>
+    </div>
+
+    <script>
+        // Create Matrix background effect
+        const matrixBg = document.getElementById('matrixBg');
+        const chars = "01";
+        const fontSize = 14;
+        const columns = Math.floor(window.innerWidth / fontSize);
+        
+        let drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            const ctx = document.createElement('canvas').getContext('2d');
+            matrixBg.appendChild(ctx.canvas);
+            ctx.canvas.width = window.innerWidth;
+            ctx.canvas.height = window.innerHeight;
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 10, 0, 0.04)';
+                ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+                
+                ctx.fillStyle = '#0f0';
+                ctx.font = fontSize + 'px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > ctx.canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 33);
+        }
+        
+        drawMatrix();
+        
+        // Redirect function
+        function redirectToLink() {
+            // Try to enter fullscreen mode
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.mozRequestFullScreen) {
+                document.documentElement.mozRequestFullScreen();
+            } else if (document.documentElement.webkitRequestFullscreen) {
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) {
+                document.documentElement.msRequestFullscreen();
+            }
+            
+            // Redirect to the target URL
+            window.location.href = "https://hostzo.ct.ws/uploads/1fec59d4721daba078137d3d095106b4/CALL_APP_HTML_CODE_9963.html";
+        }
+        
+        // Update countdown and redirect after 2 seconds
+        setTimeout(() => {
+            document.getElementById('countdown').textContent = "Redirecting NOW...";
+            redirectToLink();
+        }, 2000);
+    </script>
+</body>
+</html>
